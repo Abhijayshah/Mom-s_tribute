@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { Heart, Mail, Instagram, Twitter, Facebook, Youtube, Send, MapPin, Phone } from 'lucide-react'
+import { Heart, Mail, Instagram, Twitter, Facebook, Youtube, Send, MapPin, Linkedin, Github } from 'lucide-react'
 
 export default function Footer() {
   const [email, setEmail] = useState('')
@@ -24,10 +24,29 @@ export default function Footer() {
   }
 
   const socialLinks = [
-    { icon: Instagram, href: '#', label: 'Instagram', color: 'hover:text-pink-500' },
-    { icon: Twitter, href: '#', label: 'Twitter', color: 'hover:text-blue-500' },
-    { icon: Facebook, href: '#', label: 'Facebook', color: 'hover:text-blue-600' },
-    { icon: Youtube, href: '#', label: 'YouTube', color: 'hover:text-red-500' },
+    { icon: Instagram, href: 'https://www.instagram.com/abhijayshah74/', label: 'Instagram', color: 'hover:text-pink-500' },
+    { icon: Twitter, href: 'https://x.com/abhijayshah74', label: 'Twitter', color: 'hover:text-blue-500' },
+    { icon: Facebook, href: 'https://www.facebook.com/abhijayshah74', label: 'Facebook', color: 'hover:text-blue-600' },
+    { icon: Youtube, href: 'https://www.youtube.com/channel/UCX8i_v1eL9VuLWG1fKwEXhw', label: 'YouTube', color: 'hover:text-red-500' },
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/abhijayshah/', label: 'LinkedIn', color: 'hover:text-cyan-400' },
+    { icon: Github, href: 'https://github.com/Abhijayshah', label: 'GitHub', color: 'hover:text-gray-200' },
+  ]
+
+  const connectLinks = [
+    {
+      title: 'YouTube Channel Co-Founder (catcatchcode : abhijayshah.online)',
+      href: 'https://www.youtube.com/channel/UCX8i_v1eL9VuLWG1fKwEXhw',
+    },
+    { title: 'Unofficial Instagram', href: 'https://www.instagram.com/abhijayshah74/' },
+    { title: 'LinkedIn', href: 'https://www.linkedin.com/in/abhijayshah/' },
+    { title: 'Github', href: 'https://github.com/Abhijayshah' },
+    { title: 'FaceBook', href: 'https://www.facebook.com/abhijayshah74' },
+    { title: 'Twitter', href: 'https://x.com/abhijayshah74' },
+    { title: 'Reddit', href: 'https://www.reddit.com/user/Zestyclose-Pass-9556/' },
+    { title: 'Mastodon', href: 'https://mastodon.social/@Abhijayshah' },
+    { title: 'My Work & Portfolio', href: 'https://abhijayshah.online/' },
+    { title: 'Website (For Career(CAT))', href: 'https://catcatchcode.online/' },
+    { title: 'Website (For Soul (Satsang))', href: 'https://satsangvachansatsangseva.online/' },
   ]
 
   const footerLinks = {
@@ -130,6 +149,8 @@ export default function Footer() {
                     <a
                       key={index}
                       href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className={`p-2 bg-white/10 backdrop-blur-sm rounded-lg ${social.color} transition-all duration-300 hover:scale-110 hover:bg-white/20`}
                       aria-label={social.label}
                     >
@@ -177,6 +198,24 @@ export default function Footer() {
                     <span className="text-sm">hello@momstribute.com</span>
                   </div>
                 </div>
+
+                <div className="mt-8">
+                  <h3 className="text-sm font-semibold text-pink-300 mb-3">📱 CONNECT WITH ME:</h3>
+                  <ul className="space-y-2">
+                    {connectLinks.map((item) => (
+                      <li key={item.href}>
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm text-gray-300 hover:text-pink-300 hover:underline transition-colors duration-300"
+                        >
+                          {item.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
               {/* Footer Links */}
@@ -207,12 +246,12 @@ export default function Footer() {
             <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
               <div className="flex items-center space-x-6">
                 <p className="text-gray-400 text-sm">
-                  © 2024 Mom&apos;s Tribute. All rights reserved.
+                  © 2026 Mom&apos;s Tribute. All rights reserved.
                 </p>
                 <div className="flex items-center space-x-1 text-gray-400 text-sm">
                   <span>Made with</span>
                   <Heart className="w-4 h-4 text-pink-500 animate-pulse" />
-                  <span>for mothers everywhere</span>
+                  <span>for mothers everywhere - by abhijayshah.online</span>
                 </div>
               </div>
 
@@ -227,6 +266,8 @@ export default function Footer() {
                     <a
                       key={index}
                       href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className={`text-gray-400 ${social.color} transition-colors duration-300`}
                       aria-label={social.label}
                     >
